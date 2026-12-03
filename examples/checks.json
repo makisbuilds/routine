@@ -1,0 +1,15 @@
+{
+  "steps": [
+    {
+      "id": "completed-backup",
+      "argv": ["printf", "%s", "backup complete"],
+      "expect": {"contains": "backup complete"}
+    },
+    {
+      "id": "service-health",
+      "argv": ["printf", "%s", "{\"result\":{\"stdout\":\"ActiveState=inactive\\n\"}}"],
+      "expect": {"pointer": "/result/stdout", "contains": "ActiveState=active\n"},
+      "timeout_seconds": 5
+    }
+  ]
+}

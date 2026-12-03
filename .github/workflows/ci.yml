@@ -1,0 +1,21 @@
+name: CI
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: rustup toolchain install 1.94.1 --profile minimal --component rustfmt --component clippy
+      - run: cargo +1.94.1 fmt --all --check
+      - run: cargo +1.94.1 clippy --locked --all-targets -- -D warnings
+      - run: cargo +1.94.1 test --locked
