@@ -1,6 +1,6 @@
 [package]
 name = "routine-tools"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 rust-version = "1.94"
 description = "Small Rust commands for recurring checks, deduplication, and model calls"

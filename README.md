@@ -14,7 +14,7 @@ One local Rust project builds four independent commands for Linux and macOS:
 Use Rust 1.94 or later on Linux or macOS. Install only the GitHub watcher:
 
 ```sh
-cargo install --locked --git https://github.com/makisbuilds/routine --tag v0.1.0 --bin beat
+cargo install --locked --git https://github.com/makisbuilds/routine --tag v0.1.1 --bin beat
 ```
 
 Clone the repo and run `cargo build --release --locked` to build all four tools.
